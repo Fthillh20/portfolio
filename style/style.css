@@ -1,0 +1,528 @@
+/* =====================================================================
+   1. DESIGN TOKENS — "PANEL KONTROL" WARNA & FONT
+   Ubah warna / font di sini, otomatis berlaku ke seluruh halaman.
+   ===================================================================== */
+:root{
+  --navy:        #0F172A;   /* warna utama (gelap) */
+  --navy-2:      #16213A;   /* navy sedikit lebih terang, untuk kartu di section gelap */
+  --navy-3:      #1E293B;   /* border/garis di area gelap */
+  --blue:        #2563EB;   /* warna aksen utama */
+  --blue-light:  #60A5FA;   /* aksen sekunder / glow */
+  --white:       #FFFFFF;
+  --bg-light:    #F8FAFC;   /* background section terang */
+  --text-dark:   #0F172A;   /* teks di atas background terang */
+  --text-muted:  #64748B;   /* teks sekunder */
+  --text-invert: #E2E8F0;   /* teks di atas background gelap */
+  --text-invert-muted: #94A3B8;
+  --border-light:#E2E8F0;
+
+  --font-display:'Poppins', sans-serif;
+  --font-body:   'Inter', sans-serif;
+  --font-mono:   'JetBrains Mono', monospace;
+
+  --radius: 14px;
+  --container: 1120px;
+  --shadow: 0 10px 30px -12px rgba(15,23,42,.15);
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{
+  font-family:var(--font-body);
+  color:var(--text-dark);
+  background:var(--white);
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+img{ max-width:100%; display:block; }
+a{ color:inherit; text-decoration:none; }
+ul{ list-style:none; }
+section{ padding:110px 0; position:relative; }
+.container{ max-width:var(--container); margin:0 auto; padding:0 32px; }
+.section-dark{ background:var(--navy); color:var(--text-invert); }
+.section-light{ background:var(--white); }
+.section-alt{ background:var(--bg-light); }
+
+/* Label kode "// nama-section" — elemen penanda khas dev/IT support */
+.eyebrow{
+  display:inline-flex; align-items:center; gap:10px;
+  font-family:var(--font-mono);
+  font-size:.82rem; font-weight:500;
+  letter-spacing:.02em;
+  color:var(--blue);
+  margin-bottom:16px;
+}
+.eyebrow::before{ content:'//'; opacity:.6; }
+
+h1,h2,h3,h4{ font-family:var(--font-display); font-weight:700; letter-spacing:-.01em; }
+.section-title{ font-size:clamp(1.7rem,3.2vw,2.4rem); margin-bottom:14px; }
+.section-sub{ color:var(--text-muted); max-width:640px; margin-bottom:56px; font-size:1.02rem; }
+.section-dark .section-sub{ color:var(--text-invert-muted); }
+
+.btn{
+  display:inline-flex; align-items:center; gap:8px;
+  padding:14px 28px; border-radius:10px;
+  font-family:var(--font-body); font-weight:600; font-size:.95rem;
+  cursor:pointer; border:1px solid transparent; transition:.25s ease;
+}
+.btn-primary{ background:var(--blue); color:#fff; }
+.btn-primary:hover{ background:#1D4ED8; transform:translateY(-2px); }
+.btn-outline{ border-color:rgba(255,255,255,.25); color:#fff; }
+.btn-outline:hover{ border-color:#fff; transform:translateY(-2px); }
+.btn-outline-dark{ border-color:var(--navy-3); color:var(--text-dark); }
+.btn-outline-dark:hover{ border-color:var(--blue); color:var(--blue); transform:translateY(-2px); }
+
+/* =====================================================================
+   2. NAVIGASI
+   ===================================================================== */
+.navbar{
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  background:rgba(15,23,42,.72); backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(255,255,255,.06);
+  transition:.3s;
+}
+.nav-inner{
+  max-width:var(--container); margin:0 auto; padding:16px 32px;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.logo{
+  font-family:var(--font-mono); font-weight:600; font-size:1.05rem; color:#fff;
+}
+.logo span{ color:var(--blue-light); }
+.nav-links{ display:flex; gap:34px; }
+.nav-links a{
+  font-size:.92rem; font-weight:500; color:var(--text-invert-muted);
+  transition:.2s; position:relative;
+}
+.nav-links a:hover, .nav-links a.active{ color:#fff; }
+.nav-links a.active::after{
+  content:''; position:absolute; left:0; bottom:-6px; width:100%; height:2px; background:var(--blue-light);
+}
+.nav-toggle{ display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; }
+.nav-toggle span{ width:24px; height:2px; background:#fff; display:block; }
+
+/* =====================================================================
+   3. COVER / HERO
+   ===================================================================== */
+.hero{
+  min-height:100vh; display:flex; align-items:center;
+  background:var(--navy);
+  color:#fff;
+  position:relative; overflow:hidden;
+  padding-top:90px;
+}
+.hero::before{ /* glow signature element */
+  content:''; position:absolute; top:-10%; right:-10%;
+  width:640px; height:640px; border-radius:50%;
+  background:radial-gradient(circle, rgba(37,99,235,.35), transparent 70%);
+  filter:blur(10px);
+}
+.hero-grid{
+  position:relative; z-index:2;
+  display:grid; grid-template-columns:1.2fr .8fr; gap:60px; align-items:center;
+  width:100%;
+}
+.hero-role{
+  font-family:var(--font-mono); font-size:.95rem; color:var(--blue-light);
+  margin-bottom:22px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;
+}
+.hero-role .dot{ width:5px; height:5px; border-radius:50%; background:var(--text-invert-muted); }
+.hero h1{
+  font-size:clamp(2.4rem,5.2vw,3.6rem); line-height:1.12; margin-bottom:20px;
+}
+.hero h1 .accent{ color:var(--blue-light); }
+.hero p.lead{
+  color:var(--text-invert-muted); font-size:1.08rem; max-width:560px; margin-bottom:34px;
+}
+.hero-actions{ display:flex; gap:16px; flex-wrap:wrap; }
+
+.hero-photo-wrap{
+  position:relative; width:100%; max-width:330px; margin:0 auto;
+}
+.hero-photo-ring{
+  position:absolute; inset:-14px; border-radius:50%;
+  border:1.5px dashed rgba(96,165,250,.45);
+  animation:spin 26s linear infinite;
+}
+@keyframes spin{ to{ transform:rotate(360deg); } }
+.hero-photo{
+  width:100%; aspect-ratio:1/1; border-radius:50%;
+  background:linear-gradient(160deg, var(--blue), #1E3A8A);
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--font-display); font-weight:700; font-size:4.2rem; color:#fff;
+  box-shadow:var(--shadow);
+  overflow:hidden;
+  border:4px solid var(--navy-2);
+}
+/* Jika sudah punya foto: hapus isi <div class="hero-photo" id="fotoProfil"> lalu
+   ganti dengan <img src="foto-anda.jpg" alt="Foto Muhammad Fatahillah"> */
+
+.scroll-cue{
+  position:absolute; bottom:34px; left:50%; transform:translateX(-50%);
+  display:flex; flex-direction:column; align-items:center; gap:8px;
+  font-family:var(--font-mono); font-size:.72rem; color:var(--text-invert-muted);
+  z-index:2;
+}
+.scroll-cue .line{ width:1px; height:36px; background:linear-gradient(var(--blue-light), transparent); animation:pulse 2s ease-in-out infinite; }
+@keyframes pulse{ 0%,100%{opacity:.3;} 50%{opacity:1;} }
+
+/* =====================================================================
+   4. TENTANG SAYA
+   ===================================================================== */
+.about-grid{ display:grid; grid-template-columns:.9fr 1.1fr; gap:60px; align-items:start; }
+.about-text p{ color:var(--text-muted); margin-bottom:18px; font-size:1.02rem; }
+.about-stats{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+.stat-card{
+  background:var(--bg-light); border:1px solid var(--border-light); border-radius:var(--radius);
+  padding:26px 22px;
+}
+.stat-card .num{ font-family:var(--font-display); font-size:1.9rem; color:var(--blue); font-weight:700; }
+.stat-card .label{ font-size:.88rem; color:var(--text-muted); margin-top:4px; }
+
+/* =====================================================================
+   5. TIMELINE (Pendidikan & Pengalaman)
+   ===================================================================== */
+.timeline{ position:relative; padding-left:36px; }
+.timeline::before{
+  content:''; position:absolute; left:6px; top:6px; bottom:6px; width:2px;
+  background:linear-gradient(var(--blue), var(--border-light));
+}
+.section-dark .timeline::before{ background:linear-gradient(var(--blue-light), var(--navy-3)); }
+.timeline-item{ position:relative; padding-bottom:44px; }
+.timeline-item:last-child{ padding-bottom:0; }
+.timeline-item::before{
+  content:''; position:absolute; left:-36px; top:4px; width:14px; height:14px; border-radius:50%;
+  background:var(--navy); border:3px solid var(--blue);
+}
+.section-dark .timeline-item::before{ background:var(--blue-light); border-color:var(--navy); }
+.timeline-card{
+  background:var(--white); border:1px solid var(--border-light); border-radius:var(--radius);
+  padding:28px 30px; box-shadow:var(--shadow);
+}
+.section-dark .timeline-card{ background:var(--navy-2); border-color:var(--navy-3); box-shadow:none; }
+.timeline-card .period{ font-family:var(--font-mono); font-size:.78rem; color:var(--blue); text-transform:uppercase; letter-spacing:.04em; }
+.section-dark .timeline-card .period{ color:var(--blue-light); }
+.timeline-card h3{ font-size:1.2rem; margin:8px 0 2px; }
+.timeline-card .org{ color:var(--text-muted); font-size:.94rem; margin-bottom:14px; }
+.section-dark .timeline-card .org{ color:var(--text-invert-muted); }
+.timeline-card ul{ display:grid; gap:8px; }
+.timeline-card ul li{
+  font-size:.92rem; color:var(--text-muted); padding-left:18px; position:relative;
+}
+.section-dark .timeline-card ul li{ color:var(--text-invert-muted); }
+.timeline-card ul li::before{ content:'—'; position:absolute; left:0; color:var(--blue); }
+.tag-row{ display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+.tag{
+  font-family:var(--font-mono); font-size:.74rem; padding:5px 12px; border-radius:20px;
+  background:var(--bg-light); color:var(--text-dark); border:1px solid var(--border-light);
+}
+
+/* =====================================================================
+   6. PROYEK
+   ===================================================================== */
+.project-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:26px; }
+.project-card{
+  background:var(--bg-light); border:1px solid var(--border-light); border-radius:var(--radius);
+  padding:30px; display:flex; flex-direction:column; height:100%;
+  transition:.3s;
+}
+.project-card:hover{ transform:translateY(-6px); box-shadow:var(--shadow); border-color:var(--blue); }
+.project-card .stack{ font-family:var(--font-mono); font-size:.76rem; color:var(--blue); margin-bottom:14px; }
+.project-card h3{ font-size:1.22rem; margin-bottom:10px; }
+.project-card p.desc{ color:var(--text-muted); font-size:.94rem; margin-bottom:18px; }
+.project-card .feat-title, .project-card .role-title{
+  font-family:var(--font-mono); font-size:.72rem; text-transform:uppercase; letter-spacing:.05em;
+  color:var(--text-muted); margin-bottom:8px; margin-top:14px;
+}
+.project-card ul{ display:grid; gap:6px; }
+.project-card ul li{ font-size:.9rem; padding-left:16px; position:relative; }
+.project-card ul li::before{ content:'▸'; position:absolute; left:0; color:var(--blue); }
+
+/* =====================================================================
+   7. KEAHLIAN
+   ===================================================================== */
+.skill-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+.skill-card{
+  background:var(--navy-2); border:1px solid var(--navy-3); border-radius:var(--radius); padding:28px;
+}
+.skill-card h3{ font-size:1.05rem; margin-bottom:16px; color:#fff; display:flex; align-items:center; gap:10px; }
+.skill-card h3 .ico{ color:var(--blue-light); }
+.skill-card .tag-row .tag{ background:var(--navy); color:var(--text-invert); border-color:var(--navy-3); }
+
+/* =====================================================================
+   8. SERTIFIKAT
+   ===================================================================== */
+.cert-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+.cert-card{
+  border:1px solid var(--border-light); border-radius:var(--radius); overflow:hidden; background:#fff;
+  transition:.25s;
+}
+.cert-card:hover{ box-shadow:var(--shadow); transform:translateY(-4px); }
+.cert-thumb{
+  aspect-ratio:4/3; border:2px dashed var(--border-light); border-radius:10px; margin:14px;
+  display:flex; align-items:center; justify-content:center; flex-direction:column; gap:8px;
+  color:var(--text-muted); background:var(--bg-light); font-size:.8rem; text-align:center; padding:12px;
+}
+/* Ganti isi .cert-thumb dengan: <img src="sertifikat-1.jpg" alt="..."> untuk menampilkan gambar asli */
+.cert-info{ padding:0 20px 22px; }
+.cert-info h4{ font-size:.98rem; margin-bottom:4px; }
+.cert-info span{ font-size:.82rem; color:var(--text-muted); }
+
+/* =====================================================================
+   9. TEKNOLOGI (grid ikon)
+   ===================================================================== */
+.tech-grid{
+  display:grid; grid-template-columns:repeat(6,1fr); gap:18px;
+}
+.tech-item{
+  background:var(--bg-light); border:1px solid var(--border-light); border-radius:12px;
+  padding:22px 10px; display:flex; flex-direction:column; align-items:center; gap:10px;
+  transition:.25s;
+}
+.tech-item:hover{ transform:translateY(-5px); border-color:var(--blue); box-shadow:var(--shadow); }
+.tech-item img{ width:38px; height:38px; object-fit:contain; }
+.tech-item span{ font-size:.78rem; color:var(--text-muted); font-weight:500; text-align:center; }
+
+/* =====================================================================
+   10. SOFT SKILLS
+   ===================================================================== */
+.soft-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+.soft-card{
+  background:var(--navy-2); border:1px solid var(--navy-3); border-radius:var(--radius);
+  padding:24px 20px; display:flex; align-items:center; gap:14px;
+}
+.soft-card .ico{
+  width:38px; height:38px; border-radius:10px; background:rgba(37,99,235,.18);
+  display:flex; align-items:center; justify-content:center; flex-shrink:0; color:var(--blue-light);
+}
+.soft-card span{ font-size:.92rem; font-weight:500; color:var(--text-invert); }
+
+/* =====================================================================
+   11. KONTAK
+   ===================================================================== */
+.contact-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+.contact-card{
+  background:var(--navy-2); border:1px solid var(--navy-3); border-radius:var(--radius);
+  padding:26px 22px; transition:.25s;
+}
+.contact-card:hover{ border-color:var(--blue-light); transform:translateY(-4px); }
+.contact-card .ico{ color:var(--blue-light); margin-bottom:14px; }
+.contact-card .label{ font-family:var(--font-mono); font-size:.72rem; color:var(--text-invert-muted); text-transform:uppercase; letter-spacing:.04em; margin-bottom:6px; }
+.contact-card .value{ font-size:.98rem; color:#fff; font-weight:500; word-break:break-word; }
+
+/* =====================================================================
+   12. PENUTUP / FOOTER
+   ===================================================================== */
+.footer{ background:var(--navy); padding:80px 0 30px; text-align:center; }
+.quote{
+  font-family:var(--font-display); font-weight:500; font-style:italic;
+  font-size:clamp(1.1rem,2.4vw,1.5rem); color:#fff; max-width:760px; margin:0 auto 40px;
+  line-height:1.6;
+}
+.quote::before, .quote::after{ color:var(--blue-light); }
+.footer-bottom{
+  border-top:1px solid var(--navy-3); padding-top:26px; margin-top:20px;
+  display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
+  font-size:.82rem; color:var(--text-invert-muted);
+}
+.footer-bottom a{ color:var(--text-invert-muted); transition:.2s; }
+.footer-bottom a:hover{ color:#fff; }
+
+.back-to-top{
+  position:fixed; right:28px; bottom:28px; width:46px; height:46px; border-radius:50%;
+  background:var(--blue); color:#fff; display:flex; align-items:center; justify-content:center;
+  cursor:pointer; opacity:0; pointer-events:none; transition:.3s; z-index:90; border:none;
+}
+.back-to-top.show{ opacity:1; pointer-events:auto; }
+
+/* reveal on scroll */
+.reveal{ opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease; }
+.reveal.in{ opacity:1; transform:translateY(0); }
+
+/* =====================================================================
+   13. PROGRESS BAR SCROLL
+   ===================================================================== */
+.progress-bar{
+  position:fixed; top:0; left:0; height:3px; width:0%;
+  background:linear-gradient(90deg, var(--blue), var(--blue-light));
+  z-index:150; transition:width .1s linear;
+}
+
+/* =====================================================================
+   14. NAVIGASI TITIK (DOT NAV) — sisi kanan, desktop only
+   ===================================================================== */
+.dot-nav{
+  position:fixed; right:26px; top:50%; transform:translateY(-50%);
+  display:flex; flex-direction:column; gap:14px; z-index:90;
+}
+.dot-nav a{
+  width:9px; height:9px; border-radius:50%; background:rgba(148,163,184,.4);
+  position:relative; transition:.25s; display:block;
+}
+.dot-nav a:hover{ background:var(--blue-light); }
+.dot-nav a.active{ background:var(--blue); transform:scale(1.5); }
+.dot-nav a::after{
+  content:attr(aria-label); position:absolute; right:20px; top:50%; transform:translateY(-50%);
+  white-space:nowrap; background:var(--navy); color:#fff; font-size:.72rem; padding:5px 10px;
+  border-radius:6px; opacity:0; pointer-events:none; transition:.2s; font-family:var(--font-mono);
+}
+.dot-nav a:hover::after{ opacity:1; }
+
+/* =====================================================================
+   15. TYPEWRITER PERAN + SPOTLIGHT KURSOR DI HERO
+   ===================================================================== */
+.typewriter{ color:var(--blue-light); font-weight:600; }
+.tw-cursor{ display:inline-block; margin-left:2px; animation:tw-blink 1s step-end infinite; }
+@keyframes tw-blink{ 50%{ opacity:0; } }
+.hero::after{
+  content:''; position:absolute; inset:0; z-index:1; pointer-events:none;
+  background:radial-gradient(500px circle at var(--mx,50%) var(--my,50%), rgba(96,165,250,.12), transparent 45%);
+}
+
+/* =====================================================================
+   16. TOMBOL MAGNETIC + EFEK RIPPLE
+   ===================================================================== */
+.btn{ position:relative; overflow:hidden; }
+.magnetic{ will-change:transform; }
+.ripple{
+  position:absolute; border-radius:50%; background:rgba(255,255,255,.45);
+  transform:scale(0); animation:ripple-anim .6s ease-out; pointer-events:none;
+}
+@keyframes ripple-anim{ to{ transform:scale(4); opacity:0; } }
+
+/* =====================================================================
+   17. PROGRESS BAR KOMPETENSI (KEAHLIAN)
+   ===================================================================== */
+.skillbar-list{ max-width:640px; margin-bottom:44px; display:grid; gap:20px; }
+.skillbar-top{
+  display:flex; justify-content:space-between; font-size:.9rem; margin-bottom:8px;
+  color:var(--text-invert); font-weight:500;
+}
+.skillbar-percent{ color:var(--blue-light); font-family:var(--font-mono); font-size:.82rem; }
+.skillbar-track{ height:8px; border-radius:6px; background:var(--navy-3); overflow:hidden; }
+.skillbar-fill{
+  height:100%; width:0%; border-radius:6px;
+  background:linear-gradient(90deg, var(--blue), var(--blue-light));
+  transition:width 1.4s cubic-bezier(.16,1,.3,1);
+}
+
+/* =====================================================================
+   18. FILTER PROYEK
+   ===================================================================== */
+.filter-row{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:36px; }
+.filter-btn{
+  font-family:var(--font-mono); font-size:.8rem; padding:9px 18px; border-radius:20px;
+  background:transparent; border:1px solid var(--border-light); color:var(--text-muted);
+  cursor:pointer; transition:.2s;
+}
+.filter-btn:hover{ border-color:var(--blue); color:var(--blue); }
+.filter-btn.active{ background:var(--blue); border-color:var(--blue); color:#fff; }
+.project-card{ transition:opacity .35s ease, transform .12s ease-out, box-shadow .3s, border-color .3s; }
+.project-card.filtered-out{ display:none; }
+
+/* =====================================================================
+   19. TOMBOL "LIHAT DETAIL" PADA KARTU PROYEK
+   ===================================================================== */
+.btn-detail{
+  margin-top:20px; align-self:flex-start; background:none; border:none; cursor:pointer;
+  color:var(--blue); font-weight:600; font-size:.88rem; font-family:var(--font-body);
+  display:inline-flex; align-items:center; gap:6px;
+}
+.btn-detail span{ transition:.2s; }
+.btn-detail:hover span{ transform:translateX(4px); display:inline-block; }
+
+/* =====================================================================
+   20. MODAL (DETAIL PROYEK & LIGHTBOX SERTIFIKAT)
+   ===================================================================== */
+.modal-overlay{
+  position:fixed; inset:0; background:rgba(15,23,42,.75); backdrop-filter:blur(4px);
+  display:flex; align-items:center; justify-content:center; padding:24px;
+  z-index:200; opacity:0; pointer-events:none; transition:.3s;
+}
+.modal-overlay.show{ opacity:1; pointer-events:auto; }
+.modal-box{
+  background:#fff; border-radius:var(--radius); max-width:560px; width:100%; padding:38px;
+  position:relative; max-height:85vh; overflow:auto; transform:translateY(20px); transition:.3s;
+}
+.modal-overlay.show .modal-box{ transform:translateY(0); }
+.modal-close{
+  position:absolute; top:16px; right:16px; width:34px; height:34px; border-radius:50%;
+  border:1px solid var(--border-light); background:var(--bg-light); cursor:pointer; font-size:.95rem;
+  transition:.2s;
+}
+.modal-close:hover{ background:var(--blue); color:#fff; border-color:var(--blue); }
+.modal-stack{ font-family:var(--font-mono); font-size:.78rem; color:var(--blue); margin-bottom:10px; }
+#modalTitle{ font-size:1.4rem; margin-bottom:14px; }
+#modalDesc{ color:var(--text-muted); font-size:.96rem; margin-bottom:6px; }
+.modal-cols{ display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:22px; }
+.modal-box ul li{
+  font-size:.9rem; padding-left:16px; position:relative; margin-bottom:7px; color:var(--text-muted);
+}
+.modal-box ul li::before{ content:'▸'; position:absolute; left:0; color:var(--blue); }
+.modal-box-cert{ max-width:420px; text-align:center; }
+.cert-lightbox-thumb{
+  aspect-ratio:4/3; border:2px dashed var(--border-light); border-radius:10px;
+  display:flex; align-items:center; justify-content:center; flex-direction:column; gap:10px;
+  background:var(--bg-light); color:var(--text-muted); font-size:1rem; margin-bottom:20px; overflow:hidden;
+}
+.cert-lightbox-thumb img{ width:100%; height:100%; object-fit:cover; }
+.cert-card{ cursor:pointer; }
+.cert-hint{ margin-top:26px; font-size:.86rem; color:var(--text-muted); }
+
+/* =====================================================================
+   21. KONTAK — tombol aksi & salin (copy to clipboard)
+   ===================================================================== */
+.contact-actions{ display:flex; gap:8px; margin-top:16px; flex-wrap:wrap; }
+.mini-btn{
+  font-family:var(--font-body); font-size:.78rem; font-weight:600; padding:9px 16px;
+  border-radius:8px; background:var(--blue); color:#fff; border:1px solid transparent;
+  cursor:pointer; transition:.2s; display:inline-block;
+}
+.mini-btn:hover{ background:#1D4ED8; }
+.mini-btn-ghost{ background:transparent; border-color:var(--navy-3); color:var(--text-invert); }
+.mini-btn-ghost:hover{ border-color:var(--blue-light); color:#fff; background:transparent; }
+
+/* =====================================================================
+   22. TOAST NOTIFIKASI
+   ===================================================================== */
+.toast{
+  position:fixed; left:50%; bottom:32px; transform:translate(-50%,20px);
+  background:var(--navy-2); border:1px solid var(--navy-3); color:#fff;
+  padding:14px 24px; border-radius:10px; font-size:.88rem; box-shadow:var(--shadow);
+  opacity:0; pointer-events:none; transition:.3s; z-index:300; display:flex; align-items:center; gap:10px;
+}
+.toast.show{ opacity:1; transform:translate(-50%,0); }
+.toast::before{ content:'✓'; color:var(--blue-light); font-weight:700; }
+
+/* =====================================================================
+   RESPONSIVE
+   ===================================================================== */
+@media (max-width:1100px){
+  .dot-nav{ display:none; } /* disembunyikan di tablet/mobile agar tidak menumpuk konten */
+}
+@media (max-width:900px){
+  .hero-grid{ grid-template-columns:1fr; text-align:center; }
+  .hero-role{ justify-content:center; }
+  .hero-actions{ justify-content:center; }
+  .hero-photo-wrap{ order:-1; max-width:220px; }
+  .about-grid{ grid-template-columns:1fr; }
+  .project-grid, .skill-grid, .cert-grid{ grid-template-columns:repeat(2,1fr); }
+  .tech-grid{ grid-template-columns:repeat(4,1fr); }
+  .soft-grid, .contact-grid{ grid-template-columns:repeat(2,1fr); }
+  .modal-cols{ grid-template-columns:1fr; }
+  .nav-links{
+    position:absolute; top:100%; left:0; right:0; background:var(--navy);
+    flex-direction:column; padding:20px 32px; gap:18px; display:none;
+    border-bottom:1px solid var(--navy-3);
+  }
+  .nav-links.show{ display:flex; }
+  .nav-toggle{ display:flex; }
+}
+@media (max-width:600px){
+  section{ padding:80px 0; }
+  .project-grid, .skill-grid, .cert-grid, .tech-grid, .soft-grid, .contact-grid{ grid-template-columns:1fr 1fr; }
+  .project-grid, .skill-grid, .cert-grid{ grid-template-columns:1fr; }
+  .tech-grid{ grid-template-columns:repeat(3,1fr); }
+  .modal-box{ padding:28px 22px; }
+}
+

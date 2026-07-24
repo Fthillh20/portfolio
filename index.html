@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammad Fatahillah — IT Support | Backend Developer | Web Developer</title>
+<meta name="description" content="Portofolio Muhammad Fatahillah, S.Kom — IT Support, Backend Developer, Web Developer.">
+
+<!-- ================================================================
+     FONT (Poppins = display, Inter = teks isi, JetBrains Mono = label kode)
+     ================================================================ -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style/style.css">
+</head>
+<body>
+
+<!-- Progress bar scroll halaman -->
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- Navigasi titik di sisi kanan (desktop) -->
+<nav class="dot-nav" id="dotNav">
+  <a href="#cover" data-dot="cover" aria-label="Cover"></a>
+  <a href="#tentang" data-dot="tentang" aria-label="Tentang Saya"></a>
+  <a href="#pendidikan" data-dot="pendidikan" aria-label="Pendidikan"></a>
+  <a href="#pengalaman" data-dot="pengalaman" aria-label="Pengalaman"></a>
+  <a href="#proyek" data-dot="proyek" aria-label="Proyek"></a>
+  <a href="#keahlian" data-dot="keahlian" aria-label="Keahlian"></a>
+  <a href="#sertifikat" data-dot="sertifikat" aria-label="Sertifikat"></a>
+  <a href="#teknologi" data-dot="teknologi" aria-label="Teknologi"></a>
+  <a href="#softskills" data-dot="softskills" aria-label="Soft Skills"></a>
+  <a href="#kontak" data-dot="kontak" aria-label="Kontak"></a>
+</nav>
+
+<!-- =====================================================================
+     NAVIGASI
+     ===================================================================== -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="#cover" class="logo">MF<span>.</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#tentang">Tentang</a></li>
+      <li><a href="#pendidikan">Pendidikan</a></li>
+      <li><a href="#pengalaman">Pengalaman</a></li>
+      <li><a href="#proyek">Proyek</a></li>
+      <li><a href="#keahlian">Keahlian</a></li>
+      <li><a href="#sertifikat">Sertifikat</a></li>
+      <li><a href="#kontak">Kontak</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Buka menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- =====================================================================
+     1. COVER
+     GANTI DI SINI: nama, posisi, tagline, foto
+     ===================================================================== -->
+<header class="hero" id="cover">
+  <div class="container hero-grid">
+    <div>
+      <div class="hero-role">
+        <span>Saya seorang</span>
+        <span class="typewriter"><span id="typewriterText"></span><span class="tw-cursor">|</span></span>
+      </div>
+      <h1>Muhammad Fatahillah<span class="accent">, S.Kom.</span></h1>
+      <p class="lead">
+        Fresh Graduate Teknik Informatika yang memiliki ketertarikan pada bidang IT Support,
+        Web Development, dan Backend Development. Berpengalaman dalam pengembangan aplikasi
+        berbasis Laravel, troubleshooting perangkat dan sistem, serta mampu beradaptasi dengan
+        cepat dalam lingkungan kerja.
+      </p>
+      <div class="hero-actions">
+        <a href="#proyek" class="btn btn-primary magnetic">Lihat Proyek</a>
+        <a href="#kontak" class="btn btn-outline magnetic">Hubungi Saya</a>
+      </div>
+    </div>
+    <div class="hero-photo-wrap">
+      <div class="hero-photo-ring"></div>
+      <!-- Ganti div di bawah dengan <img src="foto-anda.jpg" alt="Foto Muhammad Fatahillah" class="hero-photo"> jika sudah punya foto -->
+      <img src="gambar/profil.png" alt="Muhammad Fatahillah" class="hero-photo">
+    </div>
+  </div>
+  <!-- <div class="scroll-cue"><span class="line"></span>SCROLL</div> -->
+</header>
+
+<!-- =====================================================================
+     2. TENTANG SAYA
+     ===================================================================== -->
+<section class="section-light" id="tentang">
+  <div class="container">
+    <!-- <div class="eyebrow">tentang-saya</div> -->
+    <h2 class="section-title reveal">Mengenal Saya Lebih Dekat</h2>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>
+          Saya merupakan lulusan S1 Teknik Informatika Institut Teknologi dan Bisnis STIKOM Ambon.
+          Memiliki pengalaman dalam pengembangan aplikasi berbasis web menggunakan Laravel serta
+          pengalaman magang yang meningkatkan kemampuan analisis, administrasi, dan pemecahan masalah.
+        </p>
+        <p>
+          Saya terbiasa bekerja secara individu maupun tim, memiliki kemampuan belajar yang cepat,
+          serta selalu berusaha memberikan solusi yang efektif terhadap setiap permasalahan teknis.
+        </p>
+      </div>
+      <div class="about-stats reveal">
+        <div class="stat-card">
+          <div class="num" data-count="3" data-suffix="+">0</div>
+          <div class="label">Proyek Web yang Dikembangkan</div>
+        </div>
+        <div class="stat-card">
+          <div class="num" data-count="1" data-suffix="">0</div>
+          <div class="label">Pengalaman Magang IT Support</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">S.Kom</div>
+          <div class="label">Sarjana Teknik Informatika</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">Laravel</div>
+          <div class="label">Fokus Backend Development</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     3. PENDIDIKAN
+     ===================================================================== -->
+<section class="section-alt" id="pendidikan">
+  <div class="container">
+    <!-- <div class="eyebrow">pendidikan</div> -->
+    <h2 class="section-title reveal">Riwayat Pendidikan</h2>
+    <p class="section-sub reveal">Latar belakang akademik yang membentuk fondasi keahlian teknis saya.</p>
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="timeline-card">
+          <span class="period">S1 — Teknik Informatika</span>
+          <h3>Institut Teknologi dan Bisnis STIKOM Ambon</h3>
+          <div class="org">Sarjana Teknik Informatika (S.Kom.)</div>
+          <div class="tag-row">
+            <span class="tag">Software Development</span>
+            <span class="tag">Database</span>
+            <span class="tag">Web Programming</span>
+            <span class="tag">Information System</span>
+            <span class="tag">IT Support</span>
+            <span class="tag">Networking</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     4. PENGALAMAN (MAGANG)
+     ===================================================================== -->
+<section class="section-dark" id="pengalaman">
+  <div class="container">
+    <!-- <div class="eyebrow">pengalaman</div> -->
+    <h2 class="section-title reveal">Pengalaman Magang</h2>
+    <p class="section-sub reveal">Pengalaman kerja langsung di bidang IT Support dan administrasi sistem.</p>
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="timeline-card">
+          <span class="period">Magang</span>
+          <h3>IT Support / Administrasi Sistem</h3>
+          <div class="org">KODIM 1504 / Ambon</div>
+          <ul>
+            <li>Instalasi dan konfigurasi komputer</li>
+            <li>Troubleshooting hardware dan software</li>
+            <li>Pemeliharaan jaringan lokal</li>
+            <li>Pengelolaan data administrasi</li>
+            <li>Membantu operasional teknologi informasi</li>
+            <li>Memberikan dukungan teknis kepada staf</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     5. PENGALAMAN PROYEK
+     ===================================================================== -->
+<section class="section-light" id="proyek">
+  <div class="container">
+    <!-- <div class="eyebrow">pengalaman-proyek</div> -->
+    <h2 class="section-title reveal">Proyek yang Telah Dikerjakan</h2>
+    <p class="section-sub reveal">Beberapa proyek pengembangan aplikasi web yang telah saya bangun dari sisi backend maupun full stack.</p>
+
+    <div class="filter-row reveal">
+      <button class="filter-btn active" data-filter="all" type="button">Semua</button>
+      <button class="filter-btn" data-filter="backend" type="button">Backend</button>
+      <button class="filter-btn" data-filter="fullstack" type="button">Full Stack</button>
+    </div>
+
+    <div class="project-grid" id="projectGrid">
+
+      <div class="project-card reveal" data-category="backend">
+        <div class="stack">Laravel · MySQL · Bootstrap · REST API</div>
+        <h3>Sistem Layanan Desa</h3>
+        <p class="desc">Aplikasi pelayanan administrasi desa berbasis web untuk mempermudah pengelolaan data masyarakat.</p>
+        <div class="feat-title">Fitur</div>
+        <ul>
+          <li>Login &amp; Hak Akses User</li>
+          <li>Manajemen Penduduk</li>
+          <li>Surat Menyurat</li>
+          <li>CRUD Data</li>
+          <li>Dashboard</li>
+        </ul>
+        <div class="role-title">Peran</div>
+        <ul>
+          <li>Backend Developer</li>
+          <li>Database Design</li>
+          <li>API Development</li>
+        </ul>
+        <button class="btn-detail" type="button">Lihat Detail <span>→</span></button>
+      </div>
+
+      <div class="project-card reveal" data-category="fullstack">
+        <div class="stack">Laravel · JavaScript</div>
+        <h3>Sistem Template Undangan Digital</h3>
+        <p class="desc">Platform undangan digital dengan berbagai template dan fitur interaktif untuk tamu undangan.</p>
+        <div class="feat-title">Fitur</div>
+        <ul>
+          <li>Template Undangan</li>
+          <li>Buku Tamu</li>
+          <li>Google Maps</li>
+          <li>Amplop Digital</li>
+          <li>Responsive Design</li>
+        </ul>
+        <div class="role-title">Peran</div>
+        <ul>
+          <li>Full Stack Developer</li>
+          <li>UI Improvement</li>
+        </ul>
+        <button class="btn-detail" type="button">Lihat Detail <span>→</span></button>
+      </div>
+
+      <div class="project-card reveal" data-category="backend">
+        <div class="stack">Laravel · CKEditor · Bootstrap · MySQL</div>
+        <h3>Website Berita Desa</h3>
+        <p class="desc">Platform publikasi berita desa dengan pengelolaan konten yang mudah digunakan oleh admin.</p>
+        <div class="feat-title">Fitur</div>
+        <ul>
+          <li>CRUD Berita</li>
+          <li>Upload Gambar</li>
+          <li>Rich Text Editor</li>
+          <li>Slug Otomatis</li>
+        </ul>
+        <div class="role-title">Peran</div>
+        <ul>
+          <li>Backend Developer</li>
+          <li>Content Management</li>
+        </ul>
+        <button class="btn-detail" type="button">Lihat Detail <span>→</span></button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     6. KEAHLIAN
+     ===================================================================== -->
+<section class="section-dark" id="keahlian">
+  <div class="container">
+    <!-- <div class="eyebrow">keahlian</div> -->
+    <h2 class="section-title reveal">Keahlian Teknis</h2>
+    <p class="section-sub reveal">Kombinasi kemampuan pemrograman, tools, dan dukungan IT yang saya kuasai.</p>
+
+    <!-- Progress bar kompetensi utama — ubah angka data-target (0-100) sesuai level Anda -->
+    <div class="skillbar-list reveal">
+      <div class="skillbar">
+        <div class="skillbar-top"><span>PHP &amp; Laravel</span><span class="skillbar-percent">85%</span></div>
+        <div class="skillbar-track"><div class="skillbar-fill" data-target="85"></div></div>
+      </div>
+      <div class="skillbar">
+        <div class="skillbar-top"><span>JavaScript</span><span class="skillbar-percent">75%</span></div>
+        <div class="skillbar-track"><div class="skillbar-fill" data-target="75"></div></div>
+      </div>
+      <div class="skillbar">
+        <div class="skillbar-top"><span>Database (MySQL)</span><span class="skillbar-percent">80%</span></div>
+        <div class="skillbar-track"><div class="skillbar-fill" data-target="80"></div></div>
+      </div>
+      <div class="skillbar">
+        <div class="skillbar-top"><span>IT Support &amp; Troubleshooting</span><span class="skillbar-percent">90%</span></div>
+        <div class="skillbar-track"><div class="skillbar-fill" data-target="90"></div></div>
+      </div>
+    </div>
+
+    <div class="skill-grid">
+
+      <div class="skill-card reveal">
+        <h3><span class="ico">▹</span> Programming</h3>
+        <div class="tag-row">
+          <span class="tag">PHP</span><span class="tag">JavaScript</span>
+          <span class="tag">HTML</span><span class="tag">CSS</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <h3><span class="ico">▹</span> Framework</h3>
+        <div class="tag-row">
+          <span class="tag">Laravel</span><span class="tag">Bootstrap</span>
+          <span class="tag">React (Dasar)</span><span class="tag">Next.js (Dasar)</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <h3><span class="ico">▹</span> Database</h3>
+        <div class="tag-row"><span class="tag">MySQL</span></div>
+      </div>
+
+      <div class="skill-card reveal">
+        <h3><span class="ico">▹</span> Tools</h3>
+        <div class="tag-row">
+          <span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">VS Code</span>
+          <span class="tag">Composer</span><span class="tag">Postman</span><span class="tag">Android Studio</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <h3><span class="ico">▹</span> IT Support</h3>
+        <div class="tag-row">
+          <span class="tag">Troubleshooting Hardware</span><span class="tag">Troubleshooting Software</span>
+          <span class="tag">Instalasi OS</span><span class="tag">Maintenance Komputer</span><span class="tag">Networking Dasar</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     7. SERTIFIKAT
+     Ganti isi .cert-thumb dengan <img src="..."> untuk masing-masing sertifikat
+     ===================================================================== -->
+<section class="section-light" id="sertifikat">
+  <div class="container">
+    <!-- <div class="eyebrow">sertifikat</div> -->
+    <h2 class="section-title reveal">Sertifikat &amp; Pelatihan</h2>
+    <p class="section-sub reveal">Kumpulan sertifikat magang, pelatihan, dan seminar yang pernah diikuti.</p>
+    <div class="cert-grid">
+
+      <div class="cert-card reveal" tabindex="0">
+        <div class="cert-thumb">
+          <img src="gambar/sertifikat/serti1.jpg" alt="Serifikat1">
+        </div>
+        <div class="cert-info">
+          <h4>Sertifikat Magang KODIM 1504/Ambon</h4>
+          <span>IT Support / Administrasi Sistem</span>
+        </div>
+      </div>
+
+      <div class="cert-card reveal" tabindex="0">
+        <div class="cert-thumb">
+          <img src="gambar/sertifikat/serti2.png " alt="Serifikat2">
+        </div>
+        <div class="cert-info">
+          <h4>Pelatihan Laravel</h4>
+          <span>Backend Web Development</span>
+        </div>
+      </div>
+
+      <div class="cert-card reveal" tabindex="0">
+        <div class="cert-thumb">
+          <img src="gambar/sertifikat/serti3.png" alt="Serifikat3">
+        </div>
+        <div class="cert-info">
+          <h4>Pelatihan Web Development</h4>
+          <span>Full Stack Development</span>
+        </div>
+      </div>
+
+      <div class="cert-card reveal" tabindex="0">
+        <div class="cert-thumb">
+          <img src="gambar/sertifikat/serti4.jpg" alt="Serifikat4">
+        </div>
+        <div class="cert-info">
+          <h4>Seminar IT</h4>
+          <span>Teknologi &amp; Informasi</span>
+        </div>
+      </div>
+
+      <div class="cert-card reveal" tabindex="0">
+        <div class="cert-thumb">
+          <img src="gambar/sertifikat/serti5.png" alt="Serifikat5">
+        </div>
+        <div class="cert-info">
+          <h4>Workshop</h4>
+          <span>Pengembangan Kompetensi</span>
+        </div>
+      </div>
+
+    </div>
+    <p class="cert-hint reveal"> Klik salah satu kartu untuk melihat sertifikat lebih besar.</p>
+  </div>
+</section>
+
+<!-- =====================================================================
+     8. TEKNOLOGI YANG DIKUASAI (ikon via CDN devicon)
+     ===================================================================== -->
+<section class="section-alt" id="teknologi">
+  <div class="container">
+    <!-- <div class="eyebrow">teknologi</div> -->
+    <h2 class="section-title reveal">Teknologi yang Dikuasai</h2>
+    <p class="section-sub reveal">Stack dan tools yang biasa digunakan dalam pengembangan aplikasi.</p>
+    <div class="tech-grid">
+      <div class="tech-item reveal">
+    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/laravel/laravel-original.svg" alt="Laravel">
+    <span>Laravel</span></div>
+      <div class="tech-item reveal"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" alt="PHP"><span>PHP</span></div>
+      <div class="tech-item reveal"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5"><span>HTML</span></div>
+      <div class="tech-item reveal"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3"><span>CSS</span></div>
+      <div class="tech-item reveal"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript"><span>JavaScript</span></div>
+      <div class="tech-item reveal"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL"><span>MySQL</span></div>
+      <div class="tech-item reveal"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git"><span>Git</span></div>
+      <div class="tech-item reveal"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub"><span>GitHub</span></div>
+      <div class="tech-item reveal"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" alt="Bootstrap"><span>Bootstrap</span></div>
+      <div class="tech-item reveal"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" alt="VS Code"><span>VS Code</span></div>
+      <div class="tech-item reveal"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg" alt="Postman"><span>Postman</span></div>
+      <div class="tech-item reveal"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/androidstudio/androidstudio-original.svg" alt="Android Studio"><span>Android Studio</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     9. SOFT SKILLS
+     ===================================================================== -->
+<section class="section-dark" id="softskills">
+  <div class="container">
+    <!-- <div class="eyebrow">soft-skills</div> -->
+    <h2 class="section-title reveal">Soft Skills</h2>
+    <div class="soft-grid">
+      <div class="soft-card reveal"><span class="ico">✓</span><span>Problem Solving</span></div>
+      <div class="soft-card reveal"><span class="ico">✓</span><span>Teamwork</span></div>
+      <div class="soft-card reveal"><span class="ico">✓</span><span>Communication</span></div>
+      <div class="soft-card reveal"><span class="ico">✓</span><span>Fast Learner</span></div>
+      <div class="soft-card reveal"><span class="ico">✓</span><span>Time Management</span></div>
+      <div class="soft-card reveal"><span class="ico">✓</span><span>Adaptability</span></div>
+      <div class="soft-card reveal"><span class="ico">✓</span><span>Critical Thinking</span></div>
+      <div class="soft-card reveal"><span class="ico">✓</span><span>Attention to Detail</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     10. KONTAK
+     GANTI DI SINI: email, no HP, LinkedIn, GitHub
+     ===================================================================== -->
+<section class="section-alt" id="kontak" style="background:var(--navy);">
+  <div class="container">
+    <!-- <div class="eyebrow">kontak</div> -->
+    <h2 class="section-title reveal" style="color:#fff;">Mari Terhubung</h2>
+    <p class="section-sub reveal">Terbuka untuk peluang kerja, kolaborasi proyek, maupun sekadar berdiskusi seputar teknologi.</p>
+    <div class="contact-grid">
+      <div class="contact-card reveal">
+        <div class="ico">✉</div>
+        <div class="label">Email</div>
+        <div class="value">fsfath20@email.com</div>
+        <div class="contact-actions">
+          <a href="mailto:fatahillah@email.com" class="mini-btn">Kirim Email</a>
+          <button class="mini-btn mini-btn-ghost copy-btn" data-copy="fatahillah@email.com" type="button">Salin</button>
+        </div>
+      </div>
+      <div class="contact-card reveal">
+        <div class="ico">☎</div>
+        <div class="label">No. HP</div>
+        <div class="value">+62 822-5825-5406</div>
+        <div class="contact-actions">
+          <a href="tel:+6281234567890" class="mini-btn">Telepon</a>
+          <button class="mini-btn mini-btn-ghost copy-btn" data-copy="+6281234567890" type="button">Salin</button>
+        </div>
+      </div>
+      <div class="contact-card reveal">
+        <div class="ico">in</div>
+        <div class="label">LinkedIn</div>
+        <div class="value">linkedin.com/in/muhammad-fatahillah</div>
+        <div class="contact-actions">
+          <a href="https://www.linkedin.com/in/muhammad-fatahillah-5b271a360/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BRwaQaj4NSzqB0h%2FwsJNdOg%3D%3D" target="_blank" class="mini-btn">Kunjungi</a>
+        </div>
+      </div>
+      <div class="contact-card reveal">
+        <div class="ico">⌥</div>
+        <div class="label">GitHub</div>
+        <div class="value">github.com/Fthillh20</div>
+        <div class="contact-actions">
+          <a href="https://github.com/Fthillh20" target="_blank" class="mini-btn">Kunjungi</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     11. PENUTUP
+     ===================================================================== -->
+<footer class="footer">
+  <div class="container">
+    <p class="quote">“Technology is not only about building systems, but also about creating solutions that make people's work easier and more efficient.”</p>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Muhammad Fatahillah. Seluruh hak cipta dilindungi.</span>
+      <!-- <span>Dibuat dengan HTML, CSS &amp; JavaScript.</span> -->
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop" aria-label="Kembali ke atas">↑</button>
+
+<!-- =====================================================================
+     MODAL DETAIL PROYEK (terisi otomatis lewat JavaScript saat tombol
+     "Lihat Detail" pada kartu proyek diklik)
+     ===================================================================== -->
+<div class="modal-overlay" id="projectModal">
+  <div class="modal-box">
+    <button class="modal-close" id="projectModalClose" aria-label="Tutup">✕</button>
+    <div class="modal-stack" id="modalStack"></div>
+    <h3 id="modalTitle"></h3>
+    <p id="modalDesc"></p>
+    <div class="modal-cols">
+      <div>
+        <div class="feat-title">Fitur</div>
+        <ul id="modalFeatures"></ul>
+      </div>
+      <div>
+        <div class="role-title">Peran</div>
+        <ul id="modalRoles"></ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =====================================================================
+     LIGHTBOX SERTIFIKAT (terisi otomatis saat kartu sertifikat diklik)
+     ===================================================================== -->
+<div class="modal-overlay" id="certModal">
+  <div class="modal-box modal-box-cert">
+    <button class="modal-close" id="certModalClose" aria-label="Tutup">✕</button>
+    <div class="cert-lightbox-thumb" id="certModalThumb"></div>
+    <h3 id="certModalTitle"></h3>
+    <span id="certModalSub"></span>
+  </div>
+</div>
+
+<!-- Notifikasi kecil (mis. setelah menyalin email/no. HP) -->
+<div class="toast" id="toast"></div>
+
+<script src="script/script.js"></script>
+</body>
+</html>
